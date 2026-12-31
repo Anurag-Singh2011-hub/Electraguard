@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ElectraGuard — Electrical Theft Detection System</title>
+    <meta name="description" content="Advanced AI-powered electrical theft detection system. Upload your XLSX consumption data and detect anomalies, losses, and suspicious patterns instantly.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-grid"></div>
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+    <div class="bg-glow bg-glow-3"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-brand">
+            <div class="brand-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                </svg>
+            </div>
+            <span class="brand-text">Electra<span class="brand-accent">Guard</span></span>
+        </div>
+        <div class="nav-links">
+            <a href="#dashboard" class="nav-link active" data-section="dashboard">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+                Dashboard
+            </a>
+            <a href="#data" class="nav-link" data-section="data">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                Data View
+            </a>
+            <a href="#alerts" class="nav-link" data-section="alerts">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                Alerts
+                <span class="alert-badge" id="alertBadge" style="display:none;">0</span>
+            </a>
+            <a href="#analytics" class="nav-link" data-section="analytics">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                Analytics
+            </a>
+            <a href="#guide" class="nav-link" data-section="guide">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                Guide
+            </a>
+        </div>
+        <div class="nav-status" id="navStatus">
+            <div class="status-dot offline"></div>
+            <span>No Data Loaded</span>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Hero / Upload Section -->
+        <section class="hero-section" id="heroSection">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    LSTM Deep Learning Detection — Kocaman & Tümen (2020)
+                </div>
+                <h1 class="hero-title">
+                    Detect Electrical
+                    <span class="gradient-text">Theft Instantly</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Upload your electricity consumption data in XLSX format. Our hybrid detection engine combines an <strong>LSTM deep learning model</strong> (Kocaman & Tümen, Sadhana 2020) with statistical anomaly detection to identify suspicious patterns, consumption irregularities, and potential theft indicators — with 5-fold cross-validated accuracy.
+                </p>
+
+                <!-- Upload Zone -->
+                <div class="upload-zone" id="uploadZone">
+                    <div class="upload-zone-inner">
+                        <div class="upload-icon-wrapper">
+                            <div class="upload-icon-bg"></div>
+                            <svg class="upload-icon" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                <polyline points="17 8 12 3 7 8"/>
+                                <line x1="12" y1="3" x2="12" y2="15"/>
+                            </svg>
+                        </div>
+                        <h3 class="upload-title">Drop your XLSX file here</h3>
+                        <p class="upload-desc">or click to browse files</p>
+                        <div class="upload-formats">
+                            <span class="format-tag">.xlsx</span>
+                            <span class="format-tag">.xls</span>
+                            <span class="format-tag">.csv</span>
+                        </div>
+                        <input type="file" id="fileInput" accept=".xlsx,.xls,.csv" hidden>
+                    </div>
+                    <div class="upload-progress" id="uploadProgress" style="display:none;">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill"></div>
+                        </div>
+                        <p class="progress-text" id="progressText">Processing data...</p>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 20px; animation: fadeInUp 0.6s ease 0.4s both;">
+                    <button class="btn-sample" id="btnSample" style="margin-bottom: 0;">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+                        Load Sample Data
+                    </button>
+                    <button class="btn-sample btn-sgcc" id="btnSGCC" style="margin-bottom: 0;">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                        Train with SGCC Dataset (500 Consumers)
+                    </button>
+                </div>
+                <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 48px; animation: fadeInUp 0.6s ease 0.5s both;">
+                    <button class="btn-sample btn-download-sgcc" id="btnDownloadSGCC" style="margin-bottom: 0;">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        Download SGCC Dataset (.xlsx)
+                    </button>
+                    <button class="btn-sample" id="btnGuide" style="margin-bottom: 0;">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                        Data Labelling Guide
+                    </button>
+                </div>
+
+                <!-- Features Grid -->
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon" style="--accent: #00d4ff;">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                        </div>
+                        <h4>LSTM Deep Learning</h4>
+                        <p>LSTM(128) neural network learns temporal consumption patterns per the Kocaman & Tümen paper</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon" style="--accent: #a855f7;">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                        </div>
+                        <h4>Loss Analysis</h4>
+                        <p>Quantify technical vs non-technical losses instantly</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon" style="--accent: #f59e0b;">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                        </div>
+                        <h4>Hybrid Risk Scoring</h4>
+                        <p>LSTM probability (40%) fused with Z-Score, IQR & statistical flags (60%)</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon" style="--accent: #10b981;">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+                        </div>
+                        <h4>Visual Reports</h4>
+                        <p>Interactive charts and exportable summary reports</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboard Section -->
+        <section class="dashboard-section" id="dashboardSection" style="display:none;">
+
+            <!-- Top Stats Cards -->
+            <div class="stats-row" id="statsRow">
+                <div class="stat-card" id="statTotalConsumers">
+                    <div class="stat-icon" style="--accent: #00d4ff;">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="totalConsumers">0</span>
+                        <span class="stat-label">Total Consumers</span>
+                    </div>
+                </div>
+                <div class="stat-card" id="statSuspicious">
+                    <div class="stat-icon" style="--accent: #ef4444;">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-value danger" id="suspiciousCount">0</span>
+                        <span class="stat-label">Suspicious Cases</span>
+                    </div>
+                </div>
+                <div class="stat-card" id="statTheftRate">
+                    <div class="stat-icon" style="--accent: #f59e0b;">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-value warning" id="theftRate">0%</span>
+                        <span class="stat-label">Theft Rate</span>
+                    </div>
+                </div>
+                <div class="stat-card" id="statLoss">
+                    <div class="stat-icon" style="--accent: #a855f7;">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="totalLoss">0 kWh</span>
+                        <span class="stat-label">Estimated Loss</span>
+                    </div>
+                </div>
+                <div class="stat-card" id="statAvgConsumption">
+                    <div class="stat-icon" style="--accent: #10b981;">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="avgConsumption">0</span>
+                        <span class="stat-label">Avg Consumption (kWh)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section: Dashboard -->
+            <div class="section-panel" id="section-dashboard">
+                <div class="charts-grid">
+                    <!-- Consumption Distribution Chart -->
+                    <div class="chart-card wide">
+                        <div class="chart-header">
+                            <h3>Consumption Distribution</h3>
+                            <div class="chart-actions">
+                                <button class="chart-btn active" data-chart="bar" onclick="switchChartType('consumptionChart', 'bar', this)">Bar</button>
+                                <button class="chart-btn" data-chart="line" onclick="switchChartType('consumptionChart', 'line', this)">Line</button>
+                            </div>
+                        </div>
+                        <div class="chart-body">
+                            <canvas id="consumptionChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Risk Distribution Pie -->
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Risk Distribution</h3>
+                        </div>
+                        <div class="chart-body">
+                            <canvas id="riskPieChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Anomaly Scatter Plot -->
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Anomaly Scatter</h3>
+                        </div>
+                        <div class="chart-body">
+                            <canvas id="anomalyScatter"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Loss Breakdown -->
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Loss Breakdown (kWh)</h3>
+                        </div>
+                        <div class="chart-body">
+                            <canvas id="lossChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Consumption Heatmap / Histogram -->
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Consumption Histogram</h3>
+                        </div>
+                        <div class="chart-body">
+                            <canvas id="histogramChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section: Data View -->
+            <div class="section-panel" id="section-data" style="display:none;">
+                <div class="data-controls">
+                    <div class="search-box">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                        <input type="text" id="searchInput" placeholder="Search consumers, IDs, regions...">
+                    </div>
+                    <div class="filter-group">
+                        <select id="riskFilter" class="filter-select">
+                            <option value="all">All Risk Levels</option>
+                            <option value="critical">Critical</option>
+                            <option value="high">High</option>
+                            <option value="medium">Medium</option>
+                            <option value="low">Low</option>
+                            <option value="normal">Normal</option>
+                        </select>
+                        <button class="btn-export" id="btnExport" onclick="exportResults()">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                            Export CSV
+                        </button>
+                    </div>
+                </div>
+                <div class="table-wrapper">
+                    <table class="data-table" id="dataTable">
+                        <thead>
+                            <tr id="tableHeader"></tr>
+                        </thead>
+                        <tbody id="tableBody"></tbody>
+                    </table>
+                </div>
+                <div class="pagination" id="pagination"></div>
+            </div>
+
+            <!-- Section: Alerts -->
+            <div class="section-panel" id="section-alerts" style="display:none;">
+                <div class="alerts-header">
+                    <h2>
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                        Theft Alerts & Suspicious Activity
+                    </h2>
+                    <div class="alerts-summary" id="alertsSummary"></div>
+                </div>
+                <div class="alerts-list" id="alertsList"></div>
+            </div>
+
+            <!-- Section: Analytics -->
+            <div class="section-panel" id="section-analytics" style="display:none;">
+                <div class="analytics-grid">
+                    <div class="analytics-card full-width">
+                        <h3>Detection Summary Report</h3>
+                        <div class="report-content" id="reportContent"></div>
+                    </div>
+                    <!-- LSTM Model Performance Panel -->
+                    <div class="analytics-card full-width" id="lstmPanel" style="display:none;">
+                        <h3>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: -3px; margin-right: 6px; color: var(--accent-purple);"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                            LSTM Model Performance — Kocaman & Tümen Method
+                        </h3>
+                        <div class="report-content" id="lstmReportContent"></div>
+                    </div>
+                    <div class="chart-card wide">
+                        <div class="chart-header">
+                            <h3>Risk Score Distribution</h3>
+                        </div>
+                        <div class="chart-body">
+                            <canvas id="riskScoreChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Top 10 Suspicious Consumers</h3>
+                        </div>
+                        <div class="chart-body">
+                            <canvas id="topSuspiciousChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section: Guide -->
+            <div class="section-panel" id="section-guide" style="display:none;">
+                <div class="guide-container">
+
+                    <!-- Guide Hero -->
+                    <div class="guide-hero">
+                        <div class="guide-badge">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                            Data Format Reference
+                        </div>
+                        <h2 class="guide-title">Excel Data <span class="gradient-text" style="display:inline;">Labelling Guide</span></h2>
+                        <p class="guide-subtitle">Learn how to structure and label your XLSX spreadsheet so ElectraGuard's LSTM engine and statistical detectors can analyse it accurately.</p>
+                    </div>
+
+                    <!-- TOC -->
+                    <div class="guide-toc">
+                        <h4>Contents</h4>
+                        <div class="guide-toc-grid">
+                            <span>1. Overview & Quick Start</span>
+                            <span>2. Column Reference</span>
+                            <span>3. Time-Series Columns</span>
+                            <span>4. Theft Flag / Label</span>
+                            <span>5. Sample Excel Layout</span>
+                            <span>6. Internal Processing</span>
+                            <span>7. Best Practices</span>
+                        </div>
+                    </div>
+
+                    <!-- Section 1 -->
+                    <div class="guide-section">
+                        <h3 class="guide-section-title"><span class="guide-num">1</span> Overview & Quick Start</h3>
+                        <p>ElectraGuard accepts <code>.xlsx</code>, <code>.xls</code>, and <code>.csv</code> files. The app <strong>auto-detects</strong> your column names by matching them against common aliases — so you don't need to rename anything in most cases.</p>
+
+                        <div class="guide-alert tip">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                            <div><strong>Minimum requirement:</strong> At least one numeric column representing electricity consumption (kWh). Everything else is optional but improves detection accuracy.</div>
+                        </div>
+
+                        <h4 style="margin-top:20px; margin-bottom:12px; font-size:0.95rem;">Two Detection Modes</h4>
+                        <div class="guide-steps">
+                            <div class="guide-step">
+                                <div class="guide-step-num">A</div>
+                                <div class="guide-step-body">
+                                    <strong>Statistical Detection (always active)</strong>
+                                    <p>Works with any spreadsheet. Uses Z-Score, IQR, billing ratios, load analysis, and consumption change detection. Needs only a <code>Consumption</code> column.</p>
+                                </div>
+                            </div>
+                            <div class="guide-step">
+                                <div class="guide-step-num">B</div>
+                                <div class="guide-step-body">
+                                    <strong>LSTM Deep Learning (activates automatically)</strong>
+                                    <p>Trains an in-browser neural network when your data includes <strong>≥ 7 time-series columns</strong> (e.g. <code>day_1</code> through <code>day_30</code>). Based on Kocaman & Tümen (2020).</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section 2 -->
+                    <div class="guide-section">
+                        <h3 class="guide-section-title"><span class="guide-num">2</span> Column Reference & Auto-Mapping</h3>
+                        <p>The app matches your column headers automatically. Use any of the aliases listed below.</p>
+
+                        <div class="guide-table-wrap">
+                            <table class="guide-table">
+                                <thead>
+                                    <tr><th>Field</th><th>Priority</th><th>Accepted Column Names</th><th>Type</th><th>Description</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Consumer ID</strong></td>
+                                        <td><span class="guide-badge recommended">Recommended</span></td>
+                                        <td><code>consumer_id</code>, <code>id</code>, <code>cust_id</code>, <code>meter_id</code>, <code>account</code>, <code>sr_no</code></td>
+                                        <td>Text / Number</td>
+                                        <td>Unique identifier. Auto-generated if missing.</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Consumption</strong></td>
+                                        <td><span class="guide-badge required">Required</span></td>
+                                        <td><code>consumption</code>, <code>kwh</code>, <code>units</code>, <code>units_consumed</code>, <code>energy</code>, <code>usage</code>, <code>reading</code>, <code>load</code></td>
+                                        <td>Number (kWh)</td>
+                                        <td>Total electricity consumed. <strong>Primary metric.</strong></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Billing</strong></td>
+                                        <td><span class="guide-badge recommended">Recommended</span></td>
+                                        <td><code>billing</code>, <code>bill</code>, <code>amount</code>, <code>charges</code>, <code>total_bill</code>, <code>revenue</code></td>
+                                        <td>Number (₹)</td>
+                                        <td>Billed amount. Enables billing-ratio anomaly detection.</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Name</strong></td>
+                                        <td><span class="guide-badge optional">Optional</span></td>
+                                        <td><code>name</code>, <code>consumer_name</code>, <code>customer_name</code></td>
+                                        <td>Text</td>
+                                        <td>Consumer display name.</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Region</strong></td>
+                                        <td><span class="guide-badge optional">Optional</span></td>
+                                        <td><code>region</code>, <code>area</code>, <code>zone</code>, <code>district</code>, <code>location</code>, <code>feeder</code></td>
+                                        <td>Text</td>
+                                        <td>Geographic area for regional breakdown.</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Category</strong></td>
+                                        <td><span class="guide-badge optional">Optional</span></td>
+                                        <td><code>category</code>, <code>type</code>, <code>consumer_type</code>, <code>tariff</code></td>
+                                        <td>Text</td>
+                                        <td>Consumer type (Domestic, Commercial, Industrial).</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Sanctioned Load</strong></td>
+                                        <td><span class="guide-badge optional">Optional</span></td>
+                                        <td><code>sanctioned_load</code>, <code>contract_demand</code>, <code>connected_load</code>, <code>max_demand</code></td>
+                                        <td>Number (kW)</td>
+                                        <td>Approved load limit for overload detection.</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Actual Load</strong></td>
+                                        <td><span class="guide-badge optional">Optional</span></td>
+                                        <td><code>actual_load</code>, <code>measured_load</code>, <code>peak_load</code>, <code>demand</code></td>
+                                        <td>Number (kW)</td>
+                                        <td>Flagged if &gt;120% of sanctioned load.</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Prev. Consumption</strong></td>
+                                        <td><span class="guide-badge optional">Optional</span></td>
+                                        <td><code>previous_consumption</code>, <code>prev_consumption</code>, <code>prev_reading</code></td>
+                                        <td>Number (kWh)</td>
+                                        <td>Enables sudden-drop detection (&gt;50% decline).</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Meter Status</strong></td>
+                                        <td><span class="guide-badge optional">Optional</span></td>
+                                        <td><code>meter_status</code>, <code>status</code>, <code>meter_condition</code></td>
+                                        <td>Text</td>
+                                        <td>Flagged for: <code>faulty</code>, <code>tampered</code>, <code>bypassed</code>, etc.</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Date</strong></td>
+                                        <td><span class="guide-badge optional">Optional</span></td>
+                                        <td><code>date</code>, <code>reading_date</code>, <code>month</code>, <code>billing_date</code></td>
+                                        <td>Date / Text</td>
+                                        <td>Reading or billing period.</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Theft Flag</strong></td>
+                                        <td><span class="guide-badge lstm">LSTM Label</span></td>
+                                        <td><code>flag</code>, <code>label</code>, <code>theft</code>, <code>is_theft</code>, <code>fraud</code>, <code>anomaly</code>, <code>class</code>, <code>target</code></td>
+                                        <td>0 or 1</td>
+                                        <td>Ground-truth label for supervised LSTM training.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="guide-alert info">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                            <div><strong>Column matching is case-insensitive</strong> and ignores special characters. <code>Consumption (kWh)</code>, <code>consumption_kwh</code>, and <code>CONSUMPTION</code> all map to the same field.</div>
+                        </div>
+                    </div>
+
+                    <!-- Section 3 -->
+                    <div class="guide-section">
+                        <h3 class="guide-section-title"><span class="guide-num">3</span> Time-Series Columns (for LSTM)</h3>
+                        <p>To activate the <strong>LSTM deep learning engine</strong>, include <strong>≥ 7 sequential time-period columns</strong> representing daily consumption readings per consumer.</p>
+
+                        <h4 style="margin-top:20px; margin-bottom:12px; font-size:0.95rem;">Accepted Naming Patterns</h4>
+                        <div class="guide-chip-grid">
+                            <div class="guide-chip"><div class="guide-dot" style="background:var(--accent-cyan);"></div><div><div class="guide-chip-label"><code>day_1</code>, <code>day_2</code>…</div><div class="guide-chip-sub">Daily readings</div></div></div>
+                            <div class="guide-chip"><div class="guide-dot" style="background:var(--accent-purple);"></div><div><div class="guide-chip-label"><code>d_1</code>, <code>d_2</code>…</div><div class="guide-chip-sub">Shorthand daily</div></div></div>
+                            <div class="guide-chip"><div class="guide-dot" style="background:var(--accent-blue);"></div><div><div class="guide-chip-label"><code>reading_1</code>, <code>reading_2</code></div><div class="guide-chip-sub">Reading index</div></div></div>
+                            <div class="guide-chip"><div class="guide-dot" style="background:var(--accent-green);"></div><div><div class="guide-chip-label"><code>week_1</code>, <code>week_2</code></div><div class="guide-chip-sub">Weekly readings</div></div></div>
+                            <div class="guide-chip"><div class="guide-dot" style="background:var(--accent-yellow);"></div><div><div class="guide-chip-label"><code>month_1</code>, <code>month_2</code></div><div class="guide-chip-sub">Monthly readings</div></div></div>
+                            <div class="guide-chip"><div class="guide-dot" style="background:var(--accent-orange);"></div><div><div class="guide-chip-label"><code>2025-01-01</code></div><div class="guide-chip-sub">Date as header</div></div></div>
+                        </div>
+
+                        <div class="guide-alert important">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                            <div><strong>Minimum 7 time-series columns</strong> required for LSTM. More = better. 30 daily readings is recommended.</div>
+                        </div>
+
+                        <h4 style="margin-top:20px; margin-bottom:10px; font-size:0.95rem;">Example Layout</h4>
+                        <pre class="guide-code">Consumer ID | day_1 | day_2 | day_3 | ... | day_30 | Flag
+EG-01001   |  8.5  | 9.2   |  7.8  | ... |  8.1   |  0
+EG-01002   |  2.1  | 0.3   |  0.0  | ... |  1.5   |  1    ← theft
+EG-01003   | 12.4  | 11.8  | 13.0  | ... | 12.6   |  0</pre>
+                        <p style="font-size:0.88rem;">Each row = one consumer. Each <code>day_N</code> column = that consumer's reading on day N. The LSTM learns the <strong>temporal pattern</strong> across these columns.</p>
+                    </div>
+
+                    <!-- Section 4 -->
+                    <div class="guide-section">
+                        <h3 class="guide-section-title"><span class="guide-num">4</span> Theft Flag / Label Column</h3>
+                        <p>The <strong>Flag</strong> column tells the LSTM which consumers are known theft cases. This enables <strong>supervised learning</strong>.</p>
+
+                        <div class="guide-card">
+                            <h4 style="display:flex; align-items:center; gap:8px; margin-bottom:12px;">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+                                Label Values
+                            </h4>
+                            <div class="guide-table-wrap" style="margin-bottom:0;">
+                                <table class="guide-table">
+                                    <thead><tr><th>Value</th><th>Meaning</th><th>Description</th></tr></thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><code style="background:rgba(16,185,129,0.12); color:#5de0b5;">0</code></td>
+                                            <td><strong>Normal / Honest</strong></td>
+                                            <td>No known theft or tampering. Legitimate consumer.</td>
+                                        </tr>
+                                        <tr>
+                                            <td><code style="background:rgba(239,68,68,0.12); color:#ff6b6b;">1</code></td>
+                                            <td><strong>Theft / Fraudulent</strong></td>
+                                            <td>Confirmed or suspected thief — identified through inspection, audit, or investigation.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="guide-alert tip">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                            <div><strong>No labels? No problem.</strong> If you don't have a Flag column, the app will <strong>auto-generate pseudo-labels</strong> using statistical heuristics to bootstrap the LSTM training.</div>
+                        </div>
+
+                        <h4 style="margin-top:20px; margin-bottom:12px; font-size:0.95rem;">How Labels Are Used</h4>
+                        <div class="guide-steps">
+                            <div class="guide-step">
+                                <div class="guide-step-num">1</div>
+                                <div class="guide-step-body">
+                                    <strong>Training Data Split</strong>
+                                    <p>The LSTM learns what <strong>normal</strong> (0) vs <strong>theft</strong> (1) consumption patterns look like over time.</p>
+                                </div>
+                            </div>
+                            <div class="guide-step">
+                                <div class="guide-step-num">2</div>
+                                <div class="guide-step-body">
+                                    <strong>5-Fold Cross-Validation</strong>
+                                    <p>Data is split into 5 folds, producing reliable accuracy, precision, recall, and F1 metrics.</p>
+                                </div>
+                            </div>
+                            <div class="guide-step">
+                                <div class="guide-step-num">3</div>
+                                <div class="guide-step-body">
+                                    <strong>Theft Probability Output</strong>
+                                    <p>After training, the LSTM produces a <strong>theft probability (0–100%)</strong> per consumer, fused into the hybrid risk score.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <h4 style="margin-top:20px; margin-bottom:12px; font-size:0.95rem;">Where Do Labels Come From?</h4>
+                        <div class="guide-chip-grid">
+                            <div class="guide-chip"><div class="guide-dot" style="background:var(--accent-red);"></div><div><div class="guide-chip-label">Physical Inspection</div><div class="guide-chip-sub">Meter tamper audits</div></div></div>
+                            <div class="guide-chip"><div class="guide-dot" style="background:var(--accent-orange);"></div><div><div class="guide-chip-label">FIR / Legal Records</div><div class="guide-chip-sub">Filed theft cases</div></div></div>
+                            <div class="guide-chip"><div class="guide-dot" style="background:var(--accent-yellow);"></div><div><div class="guide-chip-label">Revenue Protection</div><div class="guide-chip-sub">Utility theft teams</div></div></div>
+                            <div class="guide-chip"><div class="guide-dot" style="background:var(--accent-purple);"></div><div><div class="guide-chip-label">SGCC Dataset</div><div class="guide-chip-sub">Benchmark dataset</div></div></div>
+                            <div class="guide-chip"><div class="guide-dot" style="background:var(--accent-blue);"></div><div><div class="guide-chip-label">Smart Meter Alerts</div><div class="guide-chip-sub">AMI system flags</div></div></div>
+                            <div class="guide-chip"><div class="guide-dot" style="background:var(--accent-cyan);"></div><div><div class="guide-chip-label">Historical Analysis</div><div class="guide-chip-sub">Prior model outputs</div></div></div>
+                        </div>
+                    </div>
+
+                    <!-- Section 5 -->
+                    <div class="guide-section">
+                        <h3 class="guide-section-title"><span class="guide-num">5</span> Sample Excel Layout</h3>
+                        <p>A well-structured spreadsheet enables <strong>both</strong> LSTM and statistical detection:</p>
+
+                        <div class="guide-excel">
+                            <div class="guide-excel-bar">
+                                <div class="guide-excel-dots"><span style="background:#ef4444;"></span><span style="background:#f59e0b;"></span><span style="background:#10b981;"></span></div>
+                                electricity_data.xlsx — Sheet 1
+                            </div>
+                            <div style="overflow-x:auto;">
+                                <table class="guide-table guide-table-excel">
+                                    <thead>
+                                        <tr><th>Consumer ID</th><th>Name</th><th>Region</th><th>Category</th><th>day_1</th><th>day_2</th><th>day_3</th><th>…</th><th>day_30</th><th>Consumption</th><th>Billing</th><th>Meter Status</th><th>Flag</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td>EG-01001</td><td>Consumer 1</td><td>North Zone</td><td>Domestic</td><td>8.5</td><td>9.2</td><td>7.8</td><td>…</td><td>8.1</td><td>252</td><td>1,890</td><td>OK</td><td style="color:var(--accent-green); font-weight:600;">0</td></tr>
+                                        <tr style="background:rgba(239,68,68,0.04);"><td>EG-01002</td><td>Consumer 2</td><td>South Zone</td><td>Commercial</td><td style="color:#ff6b6b;">2.1</td><td style="color:#ff6b6b;">0.3</td><td style="color:#ff6b6b;">0.0</td><td>…</td><td style="color:#ff6b6b;">1.5</td><td style="color:#ff6b6b;">18</td><td>150</td><td style="color:#ff6b6b;">Faulty</td><td style="color:#ff6b6b; font-weight:700;">1</td></tr>
+                                        <tr><td>EG-01003</td><td>Consumer 3</td><td>East Zone</td><td>Industrial</td><td>45.2</td><td>43.8</td><td>46.1</td><td>…</td><td>44.7</td><td>1,340</td><td>9,380</td><td>OK</td><td style="color:var(--accent-green); font-weight:600;">0</td></tr>
+                                        <tr style="background:rgba(239,68,68,0.04);"><td>EG-01004</td><td>Consumer 4</td><td>West Zone</td><td>Domestic</td><td>5.8</td><td>6.1</td><td style="color:#ff6b6b;">0.1</td><td>…</td><td>5.5</td><td style="color:#ff6b6b;">95</td><td>720</td><td>OK</td><td style="color:#ff6b6b; font-weight:700;">1</td></tr>
+                                        <tr><td>EG-01005</td><td>Consumer 5</td><td>Central</td><td>Agricultural</td><td>10.4</td><td>11.0</td><td>9.8</td><td>…</td><td>10.2</td><td>312</td><td>1,560</td><td>OK</td><td style="color:var(--accent-green); font-weight:600;">0</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="guide-alert warn">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                            <div><strong>Row 2 (EG-01002)</strong> shows a theft pattern: near-zero daily readings, very low total (18 kWh vs avg ~250), a "Faulty" meter. Flag = <code style="color:#ff6b6b;">1</code>.</div>
+                        </div>
+                    </div>
+
+                    <!-- Section 6 -->
+                    <div class="guide-section">
+                        <h3 class="guide-section-title"><span class="guide-num">6</span> How Data Is Processed Internally</h3>
+                        <p>The pipeline based on <strong>Kocaman & Tümen (2020)</strong>:</p>
+
+                        <div class="guide-steps">
+                            <div class="guide-step"><div class="guide-step-num">1</div><div class="guide-step-body"><strong>Data Cleaning</strong><p>Missing/NaN values → column mean. Negatives → 0.</p></div></div>
+                            <div class="guide-step"><div class="guide-step-num">2</div><div class="guide-step-body"><strong>Min-Max Normalization</strong><p><code>X_norm = (X - X_min) / (X_max - X_min)</code> — scaled to [0, 1] per consumer.</p></div></div>
+                            <div class="guide-step"><div class="guide-step-num">3</div><div class="guide-step-body"><strong>Sliding Window Sequencing</strong><p>7-step overlapping windows as LSTM input samples.</p></div></div>
+                            <div class="guide-step"><div class="guide-step-num">4</div><div class="guide-step-body"><strong>LSTM Training</strong><p><code>LSTM(128) → Dropout(0.2) → Dense(64,relu) → Dense(1,sigmoid)</code> · Adam · 30 epochs.</p></div></div>
+                            <div class="guide-step"><div class="guide-step-num">5</div><div class="guide-step-body"><strong>5-Fold Cross-Validation</strong><p>Averaged accuracy, precision, recall, F1 across 5 splits.</p></div></div>
+                            <div class="guide-step"><div class="guide-step-num">6</div><div class="guide-step-body"><strong>Hybrid Risk Scoring</strong><p>LSTM probability (0–40 pts) + Statistical flags (0–60 pts) = 0–100 risk score.</p></div></div>
+                        </div>
+                    </div>
+
+                    <!-- Section 7 -->
+                    <div class="guide-section">
+                        <h3 class="guide-section-title"><span class="guide-num">7</span> Best Practices & Tips</h3>
+
+                        <div class="guide-card">
+                            <h4 style="margin-bottom:10px;">✅ Do's</h4>
+                            <ul class="guide-list">
+                                <li>Use <strong>consistent column names</strong> — no merged cells or multi-row headers.</li>
+                                <li>Include as many columns as possible for maximum detection accuracy.</li>
+                                <li>For LSTM: provide <strong>≥ 7 daily reading columns</strong>. 30 days is ideal.</li>
+                                <li>If you have historical theft records, add a <code>Flag</code> column (0/1).</li>
+                                <li>Keep data on the <strong>first sheet</strong> of your Excel file.</li>
+                                <li>Use numeric values for consumption, billing, and load columns.</li>
+                                <li>Label at least <strong>10% of your data</strong> as theft (Flag=1) for balanced training.</li>
+                            </ul>
+                        </div>
+
+                        <div class="guide-card">
+                            <h4 style="margin-bottom:10px;">❌ Don'ts</h4>
+                            <ul class="guide-list">
+                                <li>Don't use <strong>merged cells</strong> — the parser won't handle them.</li>
+                                <li>Don't put data starting from row 3+ with blank rows above.</li>
+                                <li>Don't mix units in the same column (e.g., kWh and MWh).</li>
+                                <li>Don't use commas in numeric values (use <code>1500</code> not <code>1,500</code>).</li>
+                                <li>Don't use Flag values other than 0 or 1.</li>
+                            </ul>
+                        </div>
+
+                        <div class="guide-alert info">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                            <div><strong>Quick test:</strong> Use the <strong>"Load Sample Data"</strong> button on the upload screen to see a working example with 150 consumers and 30-day time-series — including LSTM training!</div>
+                        </div>
+                    </div>
+
+                    <!-- Reference Footer -->
+                    <div class="guide-ref">
+                        <p>Based on: Kocaman, B. & Tümen, V. (2020). "Detection of electricity theft using data processing and LSTM method in distribution systems." <em>Sadhana</em>, 45, 286. <a href="https://www.ias.ac.in/article/fulltext/sadh/045/0286" target="_blank" style="color:var(--accent-cyan); text-decoration:none;">View Paper ↗</a></p>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Upload New File -->
+            <div class="upload-new">
+                <button class="btn-upload-new" id="btnUploadNew" onclick="resetApp()">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                    Upload New File
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.17.0/dist/tf.min.js"></script>
+    <script src="lstm_engine.js"></script>
+    <script src="sgcc_dataset.js"></script>
+    <script src="detection.js"></script>
+    <script src="charts.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
